@@ -1,0 +1,1775 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>QA Evaluation</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 960px; margin: auto; }
+        .qa-block { border: 1px solid #ccc; padding: 20px; margin-bottom: 40px; }
+        img { max-width: 100%; max-height: 400px; display: block; margin: 10px 0; }
+        select, textarea { font-size: 16px; }
+        label { font-weight: bold; margin-top: 10px; display: block; }
+        button { margin: 20px 0; font-size: 16px; padding: 10px 15px; }
+        textarea { width: 100%; }
+    </style>
+</head>
+<body>
+<h1>QA Evaluation Interface (Subset)</h1>
+<p>Score each query from <b>0 (irrelevant)</b> to <b>3 (excellent)</b> based on how well it matches the figure, caption, and context.</p>
+<ul>
+  <li><b>3 - Excellent</b>: Highly relevant, clearly grounded in image + text</li>
+  <li><b>2 - Good</b>: On-topic but not fully specific</li>
+  <li><b>1 - Weak</b>: Vaguely related</li>
+  <li><b>0 - Irrelevant</b>: Hallucinated or off-topic</li>
+</ul>
+<hr>
+
+<script>
+// Load stored values on page load
+window.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('[data-key]').forEach(el => {
+        const key = el.dataset.key;
+        const saved = localStorage.getItem(key);
+        if (saved !== null) el.value = saved;
+    });
+});
+
+// Save on change
+function saveScore(e) {
+    const el = e.target;
+    const key = el.dataset.key;
+    const value = el.value;
+    localStorage.setItem(key, value);
+}
+
+// Export all scores and comments to JSON
+function exportScores() {
+    const scores = {};
+    document.querySelectorAll('[data-key]').forEach(el => {
+        scores[el.dataset.key] = el.value;
+    });
+    const blob = new Blob([JSON.stringify(scores, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'qa_scores.json';
+    a.click();
+    URL.revokeObjectURL(url);
+}
+</script>
+
+<button onclick="exportScores()">📥 Export scores as JSON</button>
+
+<div class="qa-block">
+    <label>Domain:</label>
+    <div>biology</div>
+
+    <label>PDF ID:</label>
+    <div>PMC10026037</div>
+
+    <label>Figure:</label>
+    <img src="figures/PMC10026037-Figure6-1.png" alt="Figure not found">
+
+    <label>Caption:</label>
+    <div>Fig. 6. Meta-correlation Forest plot. A modest correlation between level of injury and cervical spinal cord cross-sectional area is depicted.</div>
+
+    <label>Context:</label>
+    <details><summary>NeuroImage: Clinical 38 (2023) 103372
+9
+is excellent (and here we strived to onl...</summary><div>NeuroImage: Clinical 38 (2023) 103372
+9
+is excellent (and here we strived to only include unique individuals), this 
+circumstance may have introduced additional bias and could warrant 
+caution when interpreting the current results. Additional groups 
+engaging in spinal cord injury neuroimaging would corroborate the 
+field. 
+A limitation to the use of cSC CSA as a marker of atrophy is that with 
+cervical lesions, cSC CSA at C2/C3 may be influenced by both local and 
+distal degeneration mechanisms, as neurodegeneration is greater near 
+the lesion. An alternative may be to investigate cord properties at the 
+lumbar enlargement (David et al., 2019), where infralesional atrophy 
+after SCI is also evident, or, ideally, to assess atrophy profiles along the 
+entire cord using high resolution structural and diffusion imaging. 
+Additionally, lesions close to the C2/C3 level may introduce other as­
+pects, including direct tissue loss due to injury proximity, see for 
+example (Kikkert et al., 2021). 
+Spinal cord atrophy has been linked to other neuroimaging metrics, 
+such as metabolite profile (Pfyffer et al., 2020; Wyss et al., 2019), 
+diffusion properties (Cohen-Adad et al., 2011; Ellingson et al., 2008), 
+and more detailed specifications of tract alterations within the spinal 
+cord (David et al., 2021). While beyond the current scope, such mo­
+dalities and further development of spinal cord neuroimaging methods, 
+including functional MRI and PET, will continue to contribute to better 
+understanding the mechanisms behind post-SCI spinal atrophy. 
+In conclusion, there is significant spinal cord atrophy after SCI, and 
+atrophy may be more severe in more rostral lesions. The rate of atrophy 
+is highest immediately after injury but slows over time. To improve 
+prognostic precision and coherency between studies, further standard­
+ization in imaging protocols and imaging analysis is desirable and has 
+been proposed (Cohen-Adad et al., 2021). Due to the nature of atrophy 
+following SCI and to avoid confounders, future studies investigating 
+cord imaging metrics would ideally include PwSCI at similar time points 
+after injury and/or utilize a longitudinal design. 
+Longitudinal studies with acute as well as early imaging time-points 
+(<1 month after injury) could further help characterize the onset of 
+remote atrophy. At the other end of the spectrum, longitudinal devel­
+opment of cSC CSA beyond three years since injury remains to be 
+investigated. These logistically challenging studies have proven to be 
+extremely valuable in characterizing the time course of SCI-induced 
+cord atrophy and may inform on the efficacy of early interventions. 
+Further, as sex influences cSC CSA, sex-matched controls should be 
+preferred. Given increases in women with SCI, new studies should strive 
+to obtain representative samples (Moschovou et al., 2022). Due to the 
+relative sparsity of PwSCI, data sharing within the SCI-imaging com­
+munity could enable more robust modelling. The magnitude and 
+Fig. 5. Longitudinal models depicting cervical spinal cord atrophy over time in individual persons with spinal cord injury (PwSCI). PwsCI from the respective studies 
+are labelled based on study. Data points from respective study are encircled in differently colored fields. Note that averaged individual time since injury and cervical 
+spinal cord cross-sectional area (cSC CSA) values are used for PwSCI from one longitudinal study (Freund et al., 2013). The individual longitudinal trajectories from 
+this study are visualized with dashed black lines, but not included in the two statistical models. The equations for the respective models are cSC CSA = 67.8 – (4.56*ln 
+(years after injury)) and cSC CSA = 66.9 – (0.51*years after injury). 
+C. Trolle et al.</div></details>
+
+    <label>Generated Query:</label>
+    <div>What is the overall correlation coefficient (COR) and its 95% confidence interval (CI) for the relationship between the level of injury and cervical spinal cord cross-sectional area as presented in the meta-correlation Forest plot?</div>
+
+    <label>Relevance Score:</label>
+    <select data-key="PMC10026037_figure_6" onchange="saveScore(event)">
+        <option value="">Select...</option>
+        <option value="3">3 - Excellent</option>
+        <option value="2">2 - Good</option>
+        <option value="1">1 - Weak</option>
+        <option value="0">0 - Irrelevant</option>
+    </select>
+
+    <label>Comment (optional):</label>
+    <textarea data-key="PMC10026037_figure_6_comment" onchange="saveScore(event)" rows="3"></textarea>
+</div>
+
+<div class="qa-block">
+    <label>Domain:</label>
+    <div>biology</div>
+
+    <label>PDF ID:</label>
+    <div>PMC10026037</div>
+
+    <label>Figure:</label>
+    <img src="figures/PMC10026037-Figure3-1.png" alt="Figure not found">
+
+    <label>Caption:</label>
+    <div>Fig. 3. Cervical spinal cord cross-sectional area atrophy (cSC CSA) meta-analysis.</div>
+
+    <label>Context:</label>
+    <details><summary>NeuroImage: Clinical 38 (2023) 103372
+4
+modifications. In the “Study Design, Cli...</summary><div>NeuroImage: Clinical 38 (2023) 103372
+4
+modifications. In the “Study Design, Clinical Characteristics”-criterion 
+(Casserly et al., 2018), the categories “multiple sclerosis disease sub­
+type”,”expanded disability status scale”, “disease modifying treatment” and 
+“disease duration” were removed. Instead, corresponding American Spi­
+nal Injury Association Impairment Scale (AIS), neurological LoI and time 
+since injury (TSI), age, and sex were added. RoB was assessed separately 
+by two authors (CL and CT). Disagreements were resolved through 
+discussion. Lower imaging resolution was deemed as increasing RoB. 
+Articles not specifying number of excluded participants or images were 
+automatically allocated 2 RoB points. Each RoB-criterion was allocated 
+1–3 points. A summary score of 6–8 was considered as low RoB, 9–11 as 
+some concerns, and 12 points or above as high RoB. The final RoB- 
+criteria were (for 1, 2, and 3 points respectively): 
+Clinical characteristics: None missing, 1 or 2 missing, >2 missing. 
+Resolution: <1.5x1.5 mm, 1.5x1.5 mm, > 1.5x1.5 mm: 
+Slice thickness: <5mm, 5 mm, >5mm. 
+Image/participant exclusion: <3%, 3–5%, >5%. 
+Segmentation: automated, semiautomated, manual. 
+Measurement variability in 95% CI: <20%, 20%, >20% CI. 
+2.5.6. Software 
+Meta-analysis of standardized mean difference (SMD) and mean 
+difference, meta-regression, Х2, longitudinal atrophy analysis, multiple 
+regression and meta-correlation were calculated using R (version 4.1.2) 
+(Harrer et al., 2021; R Core Team, 2021) with R studio (version 
+2021.9.1.372) (RStudio Team, 2021). Different R-packages were used to 
+obtain presented graphs and to facilitate data management (Kassam­
+bara, 2020; Rudis et al., 2017; Slowikowski, 2021; Wickham, 2016, p. 2; 
+Wickham and Bryan, 2019). 
+3. Results 
+3.1. Study and demographical data 
+A total of 1383 study abstracts were screened with publication years 
+from 1985 to 2022. After abstract and full text screening, 23 articles 
+were identified, and their references searched which identified one 
+additional article (Wyss et al., 2019). Of the 24 articles, 18 (Awai and 
+Curt, 2015; Azzarito et al., 2020; Cohen-Adad et al., 2011; David et al., 
+2021, 2022; Ellingson et al., 2008; Freund et al., 2011b; Hou et al., 2016, 
+2014; Hug et al., 2021; Jutzeler et al., 2016; Lundell et al., 2011; Ohn 
+Fig. 2. Risk of Bias (RoB) plot. Circles are colour coded with green indicating low RoB, yellow indicating some concerns and red indicating a high RoB. The symbols 
+“+”, “?” and “-” indicate the same RoB-grades as the colours. (For interpretation of the references to colour in this figure legend, the reader is referred to the web 
+version of this article.) 
+C. Trolle et al.</div></details>
+
+    <label>Generated Query:</label>
+    <div>What is the overall standardized mean difference (SMD) for cervical spinal cord cross-sectional area atrophy (cSC CSA) between the PwSCI and control groups, as indicated in the meta-analysis presented in Fig. 3?</div>
+
+    <label>Relevance Score:</label>
+    <select data-key="PMC10026037_figure_3" onchange="saveScore(event)">
+        <option value="">Select...</option>
+        <option value="3">3 - Excellent</option>
+        <option value="2">2 - Good</option>
+        <option value="1">1 - Weak</option>
+        <option value="0">0 - Irrelevant</option>
+    </select>
+
+    <label>Comment (optional):</label>
+    <textarea data-key="PMC10026037_figure_3_comment" onchange="saveScore(event)" rows="3"></textarea>
+</div>
+
+<div class="qa-block">
+    <label>Domain:</label>
+    <div>biology</div>
+
+    <label>PDF ID:</label>
+    <div>PMC10149415</div>
+
+    <label>Figure:</label>
+    <img src="figures/PMC10149415-Figure1-1.png" alt="Figure not found">
+
+    <label>Caption:</label>
+    <div>Fig. 1. Methodological approach. (A) The eyes-closed EEG signal is acquired and preprocessed by means of the PREP pipeline (Bigdely-Shamlo et al., 2015) and ICA artifact removal techniques. (B) Spectral densities are estimated with Welch Method from the cleaned signals in each subject, and band-wise relative power is computed in six regions of interest. (C) Signal is source-reconstructed, and a connectivity measure (imaginary part of coherency) is computed. The cortical dipoles are parcellated into anatomical ROIs and the resulting connectivity network is globally evaluated by means of graph-theoretical metrics. (D) EEG signals are clustered into four subject-specific topographies and their temporal sequence is computed. Both topographical and temporal features are extracted from microstates activity. (E) The computed methods are tested statistically to check for differences among groups.</div>
+
+    <label>Context:</label>
+    <details><summary>NeuroImage: Clinical 38 (2023) 103407
+3
+as they presented other diseases (one pa...</summary><div>NeuroImage: Clinical 38 (2023) 103407
+3
+as they presented other diseases (one patient had obstructive sleep 
+apnea syndrome, one patient had bladder cancer, one patient was 
+diagnosed with major depression, one patient died for unknown causes); 
+six patients refused to underwent EEG. Therefore, we included 103 pa­
+tients. They were classified as 57 SCD, according to Subjective Cognitive 
+Decline Initiative (SCD-I) Working Group (Jessen et al., 2014) criteria, 
+and 46 MCI based on NIA-AA criteria (Albert et al., 2011). Additionally, 
+19 volunteer healthy control subjects (HC), aged 55 to 75 years, were 
+recruited to assess resting-state EEG. Each subject underwent a clinical 
+and family history, a basic neuropsychological testing through MMSE 
+and a general and neurological examination. Exclusion criteria, in 
+addition to those used for SCD or MCI subjects, were: concern about 
+cognitive decline or memory loss, familiarity for Alzheimer’s disease, 
+MMSE score < 27 (corrected for age and education). 
+Summary demographics of each group are reported in Table 1. 
+Resting-state EEG data was collected from patients meeting inclusion 
+criteria at the IRCCS Don Gnocchi (Florence, Italy). EEG was collected 
+from patients resting on a chair in a comfortable position, using the 64- 
+channels Galileo-NT system (E.B. Neuro S.p.a.). Sensors location fol­
+lowed the extended 10/20 system (Oostenveld and Praamstra, 2001). 
+Unipolar signals were recorded at a sampling rate of 512 Hz. EEG 
+recording began with a 10-minute eyes-closed registration followed by 
+an alternance of 3 min eyes-open and 3 min eyes closed, repeated twice, 
+as per indications of the International Federation of Clinical Neuro­
+physiology (Babiloni et al., 2020). During the eyes-closed condition, the 
+subjects were asked to sit in a comfortable position, with eyes-closed and 
+to relax in a state of mind-wandering (with no goal-oriented mental 
+activity) (Babiloni et al., 2020). The first phase of the recording was 
+designed to be longer in order to obtain a reliable resting-state recording 
+at eyes closed. During the EEG acquisition, impedance of the electrodes 
+was monitored to be lower than 10 kOhm. All electrodes’ impedances 
+were balanced to be in the range between 7 and 10 kOhm. Whenever the 
+impedance went over the threshold, the electrode was re-adjusted and 
+the portion of signal related to that time was removed. Only the eyes- 
+closed portions of the signal were used for subsequent analyses. 
+A subset (48.5%) of the cohort (n = 50, SCD = 30, MCI = 20) 
+additionally underwent lumbar puncture examination to obtain CSF 
+biomarkers. The CSF samples collected by lumbar puncture were 
+immediately centrifuged and stored at −80 ◦C until performing the 
+analysis. Aβ42, Aβ42/Aβ40 ratio, t-tau, and p-tau have been measured 
+using a chemiluminescent enzyme immunoassay (CLEIA) analyzer 
+LUMIPULSE G600 (Fujirebio, Tokyo, Japan) (Alcolea et al., 2019). Cut- 
+off values for CSF were determined following Fujirebio guidelines 
+(Diagnostic sensitivity and specificity using clinical diagnosis and 
+follow-up golden standard, November 19th, 2018): Aβ42 > 670 pg/ml, 
+Aβ42/Aβ40 ratio > 0.062, t-tau < 400 pg/ml and p-tau < 60 pg/ml. 
+Patients were rated according to the A/T(N) system (Jack et al., 2016): 
+A+ or A- if Aβ42 or Aβ42/Aβ40 were lower or higher than cut-off values 
+respectively; T+ or T– and N+ or N– if CSF p-tau and t-tau concentrations 
+were higher or lower than cut-off values. We defined patients as: carriers 
+of AD pathology when A + was associated with either T + or N+ (A+/ 
+T+/N+, A+/T+/N−
+or A+/T−/N + ); non-carriers of AD pathology 
+when they were classified as A−(regardless of T and N classification) or 
+as A+/T−/N−. 
+All subjects were recruited in accordance with the Declaration of 
+Helsinki and with the ethical standards of the Committee on Human 
+Experimentation of Careggi University Hospital (Florence, Italy). The 
+study was approved by the local Institutional Review Board (reference 
+15691oss). All participants in this study signed an informed consent, 
+agreeing to participate and to share the results deriving from their data. 
+2.2. EEG preprocessing 
+In 
+order 
+to 
+remove 
+electrophysiological 
+and 
+non- 
+electrophysiological artifacts from the raw signals, we used a custom 
+preprocessing pipeline written in Matlab with the use of the EEGLAB 
+toolbox functions (Delorme and Makeig, 2004). The pipeline consisted 
+of two main steps: the PREP pipeline (Bigdely-Shamlo et al., 2015), 
+followed by ICA removal of artifactual components (Delorme et al., 
+2007). 
+The first step of preprocessing included the use of the PREP pipeline, 
+which performs several routines automatically, allowing to obtain 
+robust average re-referenced signals. Initially, PREP high-pass filters 
+signals of all channels, by means of a Hamming windowed FIR filter 
+(using EEGLAB’s pop_eegfiltnew function) with a 1 Hz cut-off frequency. 
+Line noise at 50 Hz and its harmonics were removed by using the 
+CleanLine EEGLAB plugin. Noisy channels, i.e., those channels having 
+abnormal and/or uncorrelated activity compared to others were 
+removed by using PREP noisy channel subroutine, which performs the 
+bad channel selection by combining an ensemble of methods: the devi­
+ation criterion, the correlation criterion, the noisiness criterion, and the 
+predictability criterion. Remaining channels activity was used to esti­
+mate a robust average reference, based on robust statistics such as the 
+median and interquartile range. Finally, removed channels were inter­
+polated, by means of spherical interpolation. The obtained re-referenced 
+and filtered signals were then subjected to the second preprocessing 
+step. 
+Independent components were extracted by using the Infomax ICA 
+algorithm (Bell and Sejnowski, 1995), as implemented in binica EEGLAB 
+routine. A semi-automated procedure was then used to distinguish be­
+tween brain-related components and artifactual ones. We used ICLabel 
+(Pion-Tonachini et al., 2019) to classify automatically independent 
+components into brain or artifactual components (line noise, muscle, 
+eye, channel noise, heart, “other”) based on a neural network trained on 
+crowd-sourced data. ICLabel returns the probability of each component 
+to belong to one of the above-mentioned classes. We then used DIPFIT to 
+perform a single dipole fitting of the independent component map onto a 
+template brain (MNI-152 atlas). Given that brain components should be 
+dipolar (Delorme et al., 2012), a high residual variance of the fitted 
+dipole should indicate a low probability of the component being brain- 
+related. Hence, components labeled by ICLabel as “brain” with a con­
+fidence higher than a threshold (we used 75%) and having fitted dipole 
+residual variance lower than another threshold (we used 20%) were 
+retained in the final signals. Noise components with high confidence and 
+high dipole residual variance were instead automatically removed from 
+the ICs list. All the remaining components were inspected visually and 
+flagged either as brain or non-brain depending on their power spectra 
+profiles and time-courses. Channel-level signals were finally recon­
+structed from the reduced IC space, only including brain-related sources. 
+Finally, we performed a visual inspection of the cleaned signals, to 
+remove possible remaining artifacts (e.g., temporally localized muscle 
+activity not removed by the ICA procedure). 
+A summary of the subsequent methodology to extract EEG features is 
+displayed in Fig. 1. 
+2.3. PSD metrics 
+We computed an estimate of the power spectral density (PSD) of the 
+Table 1 
+Demographics of recruited subjects. Each value is indicated as mean followed, 
+when possible, by the standard deviation in parenthesis.   
+HC 
+SCD 
+MCI 
+Sex 
+8F 11 M 
+41F 16 M 
+29F 17 M 
+Age 
+64.29 (4.77) 
+67.19 (9.30) 
+74.26 (8.66) 
+Age at onset of symptoms 
+– 
+54.89 (8.78) 
+61.67 (9.81) 
+MMSE 
+29.06 (1.13) 
+28.07 (2.18) 
+26.82 (2.23) 
+TIB 
+– 
+108.82 (18.44) 
+107.73 (9.69) 
+Years of Education 
+15.64 (3.62) 
+12.61 (3.76) 
+10.02 (3.85) 
+History of AD in the family 
+– 
+38 
+27 
+MMSE: Mini Mental State Examination. 
+TIB: Test Intelligenza Breve (Italian Brief Intelligence Test). 
+M. Lassi et al.</div></details>
+
+    <label>Generated Query:</label>
+    <div>What specific EEG features are extracted from the microstate activity as outlined in the methodology presented in Fig. 1?</div>
+
+    <label>Relevance Score:</label>
+    <select data-key="PMC10149415_figure_1" onchange="saveScore(event)">
+        <option value="">Select...</option>
+        <option value="3">3 - Excellent</option>
+        <option value="2">2 - Good</option>
+        <option value="1">1 - Weak</option>
+        <option value="0">0 - Irrelevant</option>
+    </select>
+
+    <label>Comment (optional):</label>
+    <textarea data-key="PMC10149415_figure_1_comment" onchange="saveScore(event)" rows="3"></textarea>
+</div>
+
+<div class="qa-block">
+    <label>Domain:</label>
+    <div>biology</div>
+
+    <label>PDF ID:</label>
+    <div>PMC10117373</div>
+
+    <label>Figure:</label>
+    <img src="figures/PMC10117373-Figure12-1.png" alt="Figure not found">
+
+    <label>Caption:</label>
+    <div>Figure 1. A 63-year-old female patient shown (A) preoperative, (B) immediately postoperative, (C) 2 weeks posttreatment, (D) 2 months posttreatment, and (E) 6 months posttreatment.</div>
+
+    <label>Context:</label>
+    <details><summary>2                                                                               ...</summary><div>2                                                                                                                                       
+Aesthetic Surgery Journal Open Forum
+Ablative carbon-dioxide (CO2) lasering, minimally invasive 
+percutaneous collagen induction (microneedling), and au­
+togenous nanofat injection are 3 minimally invasive tech­
+niques that can address a wide array of dermatologic 
+issues including skin rejuvenation, scarring, and rhytids.1-3
+Historically, ablative CO2 lasering has been used as a 
+stand-alone technique that targets water by emitting 
+10,600 nm light pulse that leads to vaporization of both in­
+tracellular and extracellular water, resulting in tissue abla­
+tion and destruction. The depth of dermal ablation and 
+surrounding tissue destruction depend on the duration 
+and intensity of exposure to the laser.4 The destruction 
+and the depth of tissue injury seen with CO2 lasering can 
+lead to persistent erythema and prolonged recovery times. 
+These adverse qualities have caused CO2 lasering to be 
+used with caution as a stand-alone technique, rarely com­
+bining it with other skin rejuvenation modalities.
+Microneedling is a mechanical process which percutane­
+ously punctures the skin down to the reticular dermis. 
+Fibroblasts stimulated within the dermis are then induced 
+to produce collagen. This process is frequently paired 
+with the delivery of collagen, platelet-rich plasma, or autol­
+ogous nanofat.5-9
+Autologous nanofat is a liquid derivative of fatty tissue 
+obtained by destroying adipocytes through an emulsifica­
+tion and straining process. It consists of a condensation 
+of stromal vascular fraction (SVF) along with intracellular 
+hormones and cytokines. Because of these unique compo­
+nents, among others, it has been shown to have regenera­
+tive properties.10-15
+The combination treatment of CO2 lasering, micronee­
+dling, and autologous nanofat is a novel procedure that we 
+present as a proof of concept demonstrating the additive 
+benefits of thermal and mechanical tissue manipulation fol­
+lowed by a “rescue.” We refer to this minimally invasive treat­
+ment as LaMiNa: laser, microneedling, and nanofat. 
+Introduction of autologous nanofat into the reticular dermis 
+through microneedling, immediately following lasering, may 
+be a key adjunct for the resolution of degenerative skin le­
+sions, where pain is minimized and recovery is accelerated.
+METHODS
+The study was designed to demonstrate that the combina­
+tion of 3 mainstay treatments of facial rejuvenation is feasi­
+ble and is without adverse events. IRB Exemption was 
+granted by Institutional Review Board E-22-5193 CO2 
+Laser, Microneedling and Nanofat for Facial Rejuvenation: 
+A Retrospective Review on July 7, 2022. Written consent 
+was provided where the patients agreed to the use of their 
+analysis of their data.
+All patients were treated by the senior author under local 
+anesthesia with topical anesthetic benzocaine 20%, lidocaine 
+10%, and tetracaine10% (Sincerus, Pompano Beach, FL) with 
+supplemental infraorbital and mental nerve blocks with 1% li­
+docaine. The CO2 laser treatment using Tetra SmartXide CO2 
+(Cartessa Aesthetics, Melville, NY) was delivered in 2 applica­
+tions. The first application was performed in DP setting (25 
+watts, 1000 μs dwell time, 500 μm spacing, for 13% cover­
+age). This was performed in the area with the deepest rhytids 
+along the upper and lower lip. The subsequent application 
+was in HP setting (3.5 watts, 0 spacing, for 78% coverage) 
+covering the same areas. After both CO2 applications, the pa­
+tients immediately underwent microneedling using SkinPen 
+(Crown Aesthetics, Dallas, TX) apparatus with depth set to 
+2.5 mm, with an endpoint of pinpoint bleeding. Nanofat was 
+then harvested from autologous lipoaspirate, processed 
+through sequentially smaller connectors, and separated 
+through a Nanofilter (Tulip Medical, San Diego, CA) to achieve 
+a maximum diameter of 500 microns.1 Nanofat was then ap­
+plied to the previously treated skin and the microneedling 
+procedure repeated to allow penetration through the epider­
+mis. Repeat applications of nanofat were applied after the pri­
+or aliquot had been absorbed into the tissue for a total of 
+20 cc of autologous nanofat.
+Patient demographics, skin characteristics, procedural 
+details, and outcomes were recorded. All patients were 
+provided with a pain scale score card (0-10) immediately af­
+ter the procedure, as well as during follow-up visits and/or 
+phone calls on posttreatment Days 3 and 6 and verbally re­
+sponses were recorded. Full recovery was further defined 
+as patients being comfortable to socialize at an intimate 
+distance without a mask based on subjective commentary.
+One volunteer provided an opportunity for control histo­
+pathologic analysis. The volunteer (control) was a male age 
+54, with Fitzpatrick Type 1 skin and no pertinent medical 
+history. The medial aspect of the right upper arm and left 
+upper arm were marked with 3 areas measuring 1 cm ×  
+1 cm. These areas were labeled as 1, 2, 3 on the left arm 
+and 4, 5, 6 on the right arm. Prior to treatment, the entire 
+area was anesthetized with 1% lidocaine. Treatments inside 
+the sites were as follows: Site 1: control, no treatment; Site 
+2: microneedling with nanofat; Site 3: CO2 laser resurfac­
+ing, microneedling, and nanofat (LaMiNa treatment); Site 
+4: CO2 laser resurfacing with nanofat; Site 5: CO2 laser re­
+surfacing, and microneedling alone; Site 6: CO2 laser resur­
+facing, microneedling, and nanofat (LaMiNa treatment). 
+Treatment Sites 1, 2, and 3 underwent immediate posttreat­
+ment punch biopsy and Treatment Sites 4, 5, and 6 were 
+biopsied at 4 days posttreatment. All specimens were 
+sent for hematoxylin and eosin (H&E) stain.
+RESULTS
+Twenty-three patients, all female, with desire for elimina­
+tion of perioral rhytids volunteered to participate in the</div></details>
+
+    <label>Generated Query:</label>
+    <div>What observable changes in skin texture and appearance are documented in the postoperative images of the 63-year-old female patient at various time points following the LaMiNa treatment?</div>
+
+    <label>Relevance Score:</label>
+    <select data-key="PMC10117373_figure_1" onchange="saveScore(event)">
+        <option value="">Select...</option>
+        <option value="3">3 - Excellent</option>
+        <option value="2">2 - Good</option>
+        <option value="1">1 - Weak</option>
+        <option value="0">0 - Irrelevant</option>
+    </select>
+
+    <label>Comment (optional):</label>
+    <textarea data-key="PMC10117373_figure_1_comment" onchange="saveScore(event)" rows="3"></textarea>
+</div>
+
+<div class="qa-block">
+    <label>Domain:</label>
+    <div>biology</div>
+
+    <label>PDF ID:</label>
+    <div>PMC10117373</div>
+
+    <label>Figure:</label>
+    <img src="figures/PMC10117373-Figure13-1.png" alt="Figure not found">
+
+    <label>Caption:</label>
+    <div>Figure 13. The result was a significant reduction in perineural inflammation (arrow).</div>
+
+    <label>Context:</label>
+    <details><summary>8                                                                               ...</summary><div>8                                                                                                                                       
+Aesthetic Surgery Journal Open Forum
+Furthermore, it is well documented that thermal and me­
+chanical induced skin trauma, as seen with CO2 laser and 
+microneedling, lead to localized damage-associated molec­
+ular patterns (DAMPs). These injury patterns induce in­
+creased 
+endothelial 
+permeability 
+and 
+subsequent 
+increased leukocyte extravasation.29 High-Mobility Group 
+Protein Box 1 (HMGPB1), which is the most studied nuclear 
+peptide of DAMPs, can be either passively released into 
+the extracellular matrix by necrotic factors from dead or dy­
+ing cells or HMGPB1 can be signaled for release by inflam­
+matory mediators. When found in the extracellular milieu, 
+HMGPB1 activates the nonspecific innate immune system 
+through rapid cellular translocation due to its small 25,000 
+Dalton size. HMGPB1 is a potent neuroinflammatory 
+mediator.30 Prolonged inflammation interferes with tissue 
+rejuvenation and results in the clinical findings of prolonged 
+and painful recovery. Excessive Inflammation is in conflict 
+with regeneration, and modalities which can more quickly 
+reduce inflammation will accelerate rejuvenation.31
+Recently in both the laboratory and clinical arenas, the 
+application of nanofat-containing progenitor cells to dam­
+aged skin has revealed encouraging rejuvenating data. In 
+the laboratory, Zhou et al, using a rat model, discovered, af­
+ter the application of nanofat to burn wounds not only 
+healed faster due to increased rates of cell proliferation 
+but also formed more new micro vessels due to the upregu­
+lation of vascular endothelial growth factor production.32
+Clinically, Rigotti et al demonstrated the histological effects 
+of ASCs on aged facial skin.18
+Although the triple therapy LaMiNa technique is novel, 
+microneedle-based combination therapy is not a totally 
+new concept. Asif et al showed that microneedling mono­
+therapy improved acne scarring but found there was great­
+er improvement with combination microneedling and 
+platelet-rich plasma therapy.5 El-Fakahany et al demon­
+strated the efficacy of microneedling as a delivery system 
+by showing increased efficacy of topical anesthetic with mi­
+croneedling prior to application.6 Garg and Baveja sug­
+gested the additive benefit of combination treatment of 
+subcision, microneedling, and TCA peel on collagen induc­
+tion and skin resurfacing.33 Mohammed demonstrated 
+some improvement in ice pick acne scars with CO2 laser 
+pinpoint irradiation and needling.34
+In our study, we have presented an additive effect of 
+CO2 lasering, microneedling, and nanofat delivery to 
+the skin as a proof of concept, for safe and accelerated 
+Figure 11. Biopsy specimens focusing on the perineural tissue 
+show baseline levels with minimal inflammation.
+Figure 9. The area was treated with LaMiNa treatment (CO2 
+laser, microneedling, and autologous nanofat) and then 
+biopsied at postprocedure Day 4.
+Figure 10. A higher magnification of Figure 9: LaMiNa 
+treatment at postprocedure Day 4 demonstrating increased 
+level of cellular turnover as evidenced by cells captured in 
+metaphase of mitosis with the chromosomes condensing in 
+the midline of the nucleus as they prepare to divide.</div></details>
+
+    <label>Generated Query:</label>
+    <div>What histological changes are observed in the perineural tissue following LaMiNa treatment as indicated by the presence of inflammation in the biopsy specimens shown in Figure 11?</div>
+
+    <label>Relevance Score:</label>
+    <select data-key="PMC10117373_figure_13" onchange="saveScore(event)">
+        <option value="">Select...</option>
+        <option value="3">3 - Excellent</option>
+        <option value="2">2 - Good</option>
+        <option value="1">1 - Weak</option>
+        <option value="0">0 - Irrelevant</option>
+    </select>
+
+    <label>Comment (optional):</label>
+    <textarea data-key="PMC10117373_figure_13_comment" onchange="saveScore(event)" rows="3"></textarea>
+</div>
+
+<div class="qa-block">
+    <label>Domain:</label>
+    <div>biology</div>
+
+    <label>PDF ID:</label>
+    <div>PMC10220305</div>
+
+    <label>Figure:</label>
+    <img src="figures/PMC10220305-Figure2-1.png" alt="Figure not found">
+
+    <label>Caption:</label>
+    <div>Fig. 2. a). Abdominal and Pelvic CT (axial and sagittal) shows tumor mass occupying the region of the penis; b). Right and left inguinal lymphadenopathy.</div>
+
+    <label>Context:</label>
+    <details><summary>Urology Case Reports 49 (2023) 102418
+Available online 3 May 2023
+2214-4420/© 20...</summary><div>Urology Case Reports 49 (2023) 102418
+Available online 3 May 2023
+2214-4420/© 2023 The Authors. Published by Elsevier Inc. This is an open access article under the CC BY-NC-ND license (http://creativecommons.org/licenses/by-
+nc-nd/4.0/).
+Oncology 
+Malignant solitary fibrous tumor of the penis: A case report of 
+rare malignancy 
+Aze Andrea Putra a, Ikhlas Arief Bramono b,*, Edward Usfie Harahap b, Rachmat Budi Santoso b, 
+Evlina Suzanna c, Fakhri Rahman a 
+a Department of Urology, Faculty of Medicine, Universitas Indonesia, Jakarta, Indonesia 
+b Department of Urology, National Cancer Center - Dharmais Hospital, Jakarta, Indonesia 
+c Department of Anatomical Pathology, National Cancer Center - Dharmais Hospital, Jakarta, Indonesia   
+A R T I C L E  I N F O   
+Keywords: 
+Malignant solitary fibrous tumor 
+Malignant SFT 
+Surgical treatment 
+A B S T R A C T   
+Malignant Solitary fibrous tumor (SFT) is a rare mesenchymal tumor that consists of spindle cell components. 
+The occurrence of SFT in the genitourinary tract is extremely rare. So, there is no clear algorithm for the 
+management of this case. We report A 33-year-old male who complained of recurrent penile swelling in the last 7 
+months after underwent surgery 3 months earlier. The tumor re-enlarged from the surgical wound’s previous 
+sutures. Total penectomy was performed followed by bilateral inguinal lymphadenectomy. Perineostomy was 
+performed for urinary diversion. Long-term follow-up after surgery is suggested due to the risk of recurrences and 
+metastasis.   
+1. Introduction 
+Malignant Solitary fibrous tumor (SFT) is a rare mesenchymal tumor 
+that consists of spindle cell components arranged in a patternless dis­
+tribution, and difficult to diagnose due to difficulty distinguishing to 
+other benign or malignant spindle cell mesenchymal tumors.1 Confir­
+mation from the immunohistochemistry (IHC) examination is required.2 
+This tumor can appear anywhere in the body, but the occurrence of 
+SFT in the genitourinary tract is extremely rare. There are very few re­
+ported cases of SFT of the penis. To the best of our knowledge, we only 
+found two reports mentioning the incidence of SFT of the penis. Due to 
+its rarity, there is no exact algorithm for managing this case. 
+We reported a patient with a bulky mass, irregular swelling, and 
+ulcerative nodules of the penis, which was recurrent four months after 
+the first resection. 
+2. Case presentation 
+A 33-year-old married and fertile male complained of swelling in the 
+last seven months after undergoing tumor resection on his penile shaft 
+three months earlier. After the first surgery, the patient reported that the 
+tumor had re-enlarged from the previous surgical wound. 
+He had previously a history of penile trauma at eight years old and 
+developed 0.5 × 0.5 mm lump on his subcoronal penis. The lump’s size 
+remained constant until he was sexually active nine years ago. The pa­
+tient had no other history of the previous disease. 
+On genital examination, there was a bulky mass with irregular 
+swelling and fleshy nodule mass occupying the region of the penis 
+(Fig. 1). Regional lymphadenopathy was not palpable. 
+A contrast computed tomography (CT) scan of the abdomen and 
+pelvis reveals well-defined, partially irregular edges, and hypodense 
+mass occupying the region of the penis measuring 13.4 x 6.4 × 12.9 cm 
+(Fig. 2a). Right and left inguinal lymphadenopathy with a diameter of 
+0.7–1 cm was also seen (Fig. 2b). There were no signs of distant me­
+tastases. Total penectomy with bilateral inguinal lymphadenectomy and 
+perineostomy was performed. We also conduct frozen sections of the 
+penile corpus cavernosum to find any positive margin. Tumor-free 
+margin was found. 
+Histopathology examination after surgery revealed spindle cell ma­
+lignancy of the penis (Fig. 3) infiltrating the corpus cavernosum (pT3), 
+but no lymph node involvement was found (pN0). Immunohistochem­
+istry examination confirmed intense positivity of CD34 and vimentin as 
+markers of a malignant SFT of the penis. The patient was then decided to 
+receive adjuvant chemotherapy with six cycles AIM (doxorubicin, 
+** Corresponding author. Department of Urology, National Cancer Center – Dharmais Hospital, Jakarta, Indonesia Jalan Letjen S. Parman No. 84-86, Kota Bambu 
+Selatan, Kec. Palmerah, Kota Jakarta Barat, DKI Jakarta, 11420, Indonesia. 
+E-mail address: ikhlas.bramono@gmail.com (I.A. Bramono).  
+Contents lists available at ScienceDirect 
+Urology Case Reports 
+journal homepage: www.elsevier.com/locate/eucr 
+https://doi.org/10.1016/j.eucr.2023.102418 
+Received 3 April 2023; Accepted 2 May 2023</div></details>
+
+    <label>Generated Query:</label>
+    <div>What are the dimensions and characteristics of the tumor mass occupying the region of the penis as shown in Fig. 2a, and what additional findings are noted in relation to inguinal lymphadenopathy in Fig. 2b?</div>
+
+    <label>Relevance Score:</label>
+    <select data-key="PMC10220305_figure_2" onchange="saveScore(event)">
+        <option value="">Select...</option>
+        <option value="3">3 - Excellent</option>
+        <option value="2">2 - Good</option>
+        <option value="1">1 - Weak</option>
+        <option value="0">0 - Irrelevant</option>
+    </select>
+
+    <label>Comment (optional):</label>
+    <textarea data-key="PMC10220305_figure_2_comment" onchange="saveScore(event)" rows="3"></textarea>
+</div>
+
+<div class="qa-block">
+    <label>Domain:</label>
+    <div>biology</div>
+
+    <label>PDF ID:</label>
+    <div>PMC10160493</div>
+
+    <label>Figure:</label>
+    <img src="figures/PMC10160493-Figure1-1.png" alt="Figure not found">
+
+    <label>Caption:</label>
+    <div>Fig. 1. Risk of in-hospital and long-term mortality, as estimated by GRACE, PARIS, and PRECISE-DAPT scales, in patients with unstable angina versus NSTEMI; plus risk of in-hospital bleeding, estimated using the CRUSADE scale.</div>
+
+    <label>Context:</label>
+    <details><summary>IJC Heart & Vasculature 46 (2023) 101209
+2
+with conventional tests. This ultra-h...</summary><div>IJC Heart & Vasculature 46 (2023) 101209
+2
+with conventional tests. This ultra-high sensitivity allowed earlier 
+diagnosis and increased the proportion of patients with suspected ACS 
+who are diagnosed with NSTEMI, with a corresponding reduction in 
+diagnoses of UA [1–5]. 
+The European Society of Cardiology’s 2020 NSTEACS clinical prac­
+tice guidelines establish that patients with UA have a substantially lower 
+risk of death and benefit less from intense antiplatelet therapy and 
+invasive treatment in the first 72 h [6]. Recent studies using the hsTnT 
+found prognostic differences between NSTEMI and UA, with higher all- 
+cause mortality at 30 days and at one year in people with NSTEMI [1–6]. 
+However, it is unclear whether the detected hsTnT levels affect pa­
+tients’ short- and medium-term prognosis and in turn whether a 
+different therapeutic approach may be warranted [1–3,5]. The primary 
+aim of this study is to determine if the use of hsTnT results in medium- 
+term prognostic differences in patients with UA versus NSTEMI. 
+2. Material and methods 
+2.1. Study design 
+This is a post-hoc analysis of the ACHILLES registry (AntiagregaCi´on 
+en HospitaLes del Levante Espa˜nol), whose design has been described 
+elsewhere [8–10]. Briefly, ACHILLES is an observational, prospective, 
+multicenter, consecutive registry, which analyzed therapeutic manage­
+ment and the use of different treatment strategies and antiplatelet drugs 
+in patients discharged following an ACS. 
+All adults (≥18 years) discharged with a diagnosis of ACS from 
+participating hospitals over a period of almost two years were consec­
+utively included. Patients who presented ACS during the course of 
+another extracardiac pathology (stroke, sepsis, surgery, or trauma) and 
+those who died during hospitalization were excluded. 
+Upon inclusion in the registry, data were collected on demographic 
+characteristics, medical history, laboratory parameters, risk estimation, 
+use of antiplatelet agents during admission and after discharge, and 
+therapeutic management. Researchers explained to patients that 
+participation involved the collection of data from their clinical history 
+and face-to-face or telephone check-ups for two years from the date of 
+inclusion. Participants had to sign informed consent to be included in 
+the registry; refusal to do so implied no change in the patients’ thera­
+peutic approach, hospital management, or follow-up. The most appro­
+priate treatment strategy (invasive vs. conservative treatment) and 
+pharmacological therapy were established at the discretion of the 
+attending physician. 
+2.2. Study population 
+The present analysis included only patients from the ACHILLES 
+registry with a diagnosis of NSTEACS at discharge in whom systematic 
+measurement of hsTn was performed upon admission and serially at 
+least 3 h later. 
+The final diagnosis of UA or NSTEMI was established according to 
+hsTn levels. Diagnosis of NSTEMI was based on evidence of acute 
+myocardial necrosis, that is, an increase or decrease in hsTn levels with 
+at least one determination in the 99th percentile, in association with 
+symptoms consistent with myocardial ischemia at the discretion of a 
+clinical cardiologist. UA was diagnosed in patients with symptoms 
+consistent with myocardial ischemia at the discretion of a clinical 
+cardiologist but without acute myocardial necrosis, that is, with normal 
+or slightly elevated hsTn levels secondary to other chronic processes, 
+such as heart failure or chronic kidney disease, but without dynamic 
+changes at these levels. 
+2.3. Ethical considerations 
+The research protocol is aligned with the Declaration of Helsinki and 
+was approved by the Research Ethics Committees of the three 
+participating hospitals. The Department of Medicines for Human Use, 
+part of the National Agency for Medicines and Medical Devices, also 
+approved this study as an observational, post-authorization study 
+(reference: JRN-NAG-2014–01). An external independent audit of the 
+registry was performed to evaluate the correct inclusion of patients, the 
+analyzed data, and the possible existence of patients not included during 
+the recruitment period in all participating hospitals. 
+2.4. Clinical follow-up and study outcomes 
+Following patient discharge, follow-up was carried out through 
+personal interviews, telephone calls with patients and family members, 
+and medical records review, over a two-year period. 
+The primary outcome was the occurrence of major adverse cardio­
+vascular events (MACE), i.e. a composite of cardiovascular death, non- 
+fatal myocardial infarction, and non-fatal ischemic stroke. Major 
+bleeding (according to the Bleeding Academic Research Consortium 
+[BARC] classification [7]) and all-cause mortality were also recorded. In 
+all cases, the investigators identified, recorded and classified these 
+endpoints. 
+Table 1 
+Baseline characteristics.    
+Unstable 
+angina n 
+(%)* 
+NSTEMI n 
+(%)* 
+p 
+value 
+N  
+227 (30.4) 
+519 
+(69.6)  
+Age in years, 
+mean ± SD  
+66.9 ± 11.5 
+67.0 ±
+13.0  
+0.93 
+Male sex  
+168 (74.0) 
+363 
+(69.9)  
+0.26 
+Cardiovascular 
+risk factors 
+Arterial 
+hypertension 
+179 (79.2) 
+351 
+(67.6)  
+0.001  
+Dyslipidemia 
+165 (72.7) 
+302 
+(58.2)  
+<0.001  
+Diabetes mellitus 
+99 (43.6) 
+224 
+(43.2)  
+0.91  
+Body mass index, 
+kg/m2, mean ± SD 
+28.9 ± 4.8 
+28.3 ±
+4.5  
+0.12  
+Active tobacco use 
+61 (27) 
+182 
+(35.1)  
+0.031  
+Family history 
+14 (6.2) 
+39 (7.5)  
+0.51 
+Medical history 
+Coronary 
+revascularization 
+100 (40.1) 
+124 
+(22.8)  
+<0.001  
+Atrial fibrillation 
+27 (11.9) 
+39 (7.5)  
+0.037  
+Stroke or transient 
+ischemic attack 
+25 (11) 
+54 (10.4)  
+0.80  
+Peripheral 
+arteriopathy 
+22 (9.7) 
+64 (12.3)  
+0.30  
+Renal failure** 
+49 (21.6) 
+138 
+(26.6)  
+0.09 
+Prior treatment 
+Acetylsalicylic acid 
+128 (56.4) 
+180 
+(34.7)  
+<0.001  
+Dual anti-platelets 
+55 (24.3) 
+86 (16.6)  
+0.013  
+Oral anticoagulant 
+36 (15.9) 
+41 (7.9)  
+0.001  
+ACE inhibitor/ARB 
+196 (86.3) 
+443 
+(85.4)  
+0.72  
+Beta-blockers 
+199 (87.7) 
+461 
+(88.8)  
+0.65  
+Calcium channel 
+blockers 
+44 (19.4) 
+71 (13.7)  
+0.047  
+Statins 
+214 (94.3) 
+494 
+(95.2)  
+0.60 
+Killip class 3–4  
+5 (2.2) 
+29 (5.6)  
+0.027 
+Usage of 
+inotropic 
+agents  
+1 (0.4) 
+5 (1.0)  
+0.41 
+ACE: angiotensin-converting enzyme; ARB: angiotensin II receptor blockers; 
+NSTEMI: non-ST-elevation myocardial infarction. 
+* Unless otherwise noted. 
+** eGFR < 60 ml/min per 1.73 m2 by MDRD-4. 
+M. Herrero-Brocal et al.</div></details>
+
+    <label>Generated Query:</label>
+    <div>What are the estimated risks of in-hospital mortality for patients with unstable angina (UA) and non-ST-elevation myocardial infarction (NSTEMI) as indicated by the GRACE scale, and how do these compare to the risks estimated by the other scales presented in the figure?</div>
+
+    <label>Relevance Score:</label>
+    <select data-key="PMC10160493_figure_1" onchange="saveScore(event)">
+        <option value="">Select...</option>
+        <option value="3">3 - Excellent</option>
+        <option value="2">2 - Good</option>
+        <option value="1">1 - Weak</option>
+        <option value="0">0 - Irrelevant</option>
+    </select>
+
+    <label>Comment (optional):</label>
+    <textarea data-key="PMC10160493_figure_1_comment" onchange="saveScore(event)" rows="3"></textarea>
+</div>
+
+<div class="qa-block">
+    <label>Domain:</label>
+    <div>biology</div>
+
+    <label>PDF ID:</label>
+    <div>PMC10130621</div>
+
+    <label>Figure:</label>
+    <img src="figures/PMC10130621-Figure1-1.png" alt="Figure not found">
+
+    <label>Caption:</label>
+    <div>Fig. 1. Laboratory Engagement Model under the PPM grant in Nigeria.</div>
+
+    <label>Context:</label>
+    <details><summary>Journal of Clinical Tuberculosis and Other Mycobacterial Diseases 31 (2023) 1003...</summary><div>Journal of Clinical Tuberculosis and Other Mycobacterial Diseases 31 (2023) 100369
+2
+of the global missing people (notification gap between the estimated 
+number of persons with TB and the actual number notified annually) 
+[11]. This notification gap is due to the underdiagnosis and under­
+reporting of people with TB [11]. According to the 2012 national TB 
+prevalence survey [12], 75% of the people who were detected with 
+smear-positive pulmonary TB had symptoms that met national screening 
+criteria but had remained undiagnosed resulting in a large pool of per­
+sons with infectious TB. This demonstrated the need to ensure universal 
+coverage of TB services in Nigeria with special focus on improving ac­
+cess to quality-assured, person-centered screening, diagnostic, and 
+treatment services. 
+According to WHO, Nigeria has the lowest treatment coverage rate 
+amongst high-burden countries, at just 27% of estimated incidence in 
+2019 [11]. An estimated 60% of Nigeria’s population of over 200 
+million inhabitants seeks healthcare first in the private sector [3] due to 
+accessibility, convenience, confidentiality, or the perception that the 
+private sector provides higher quality of care [13]. Private provider 
+engagement has remained suboptimal and where some engagement 
+exists, a significant proportion of these providers have low awareness 
+and knowledge of TB and often do not adhere to national guidelines 
+[13]. 
+The Institute of Human Virology, Nigeria (IHVN), under the lead­
+ership of the National Tuberculosis and Leprosy Control Programme 
+(NTBLCP), and with funding from The Global Fund (GF), is coordinating 
+the engagement of the private sector in TB service expansion. As of 
+December 2021, the Nigerian national TB laboratory network includes 
+one supra-national, two national, seven zonal, and state TB reference 
+laboratories, in addition to over 3000 Acid-Fast Bacillus (AFB) micro­
+scopy and 420 GeneXpert sites (see Table 1). The number of tests con­
+ducted in two of these private labs is shown in Table 2. As the overall 
+number of Gene Xpert tests increased, there was decreased reliance on 
+traditional approaches like smear microscopy and cultures. Prior to 
+private sector engagement in this national TB laboratory network, over 
+90% laboratories were in the public sector. Currently, 13% of the total 
+GeneXpert labs, 10% of the line probe assay (LPA) and culture labs, and 
+at least 60% of AFB microscopy labs in Nigeria are in the private sector 
+[14]. The overall approach, coordinated by IHVN, involves the public 
+sector using donor funds (GF) for central procurement of instruments 
+and cartridges which are then distributed to private labs at no charge in 
+exchange for data, along with an agreed-upon incentive package for 
+administering the tests. IHVN is responsible for procuring the diagnostic 
+machines and cartridges, while NTBLCP procures medicines (first- and 
+second-line drugs for DS-TB) and Personal Protective Equipment (PPE). 
+3. The IHVN “Hub and Spoke” model 
+Currently, the IHVN is working in 21 of Nigeria’s 36 states in both 
+formal and informal settings (approximately 60% coverage of the 
+Nigerian population). It follows a “hub and spoke” model, where the 
+hubs are facilities where the complete cascade of care (screening, 
+diagnosis, treatment) is available (Fig. 1). The spokes, on the other hand, 
+are facilities that do not have capacity for TB diagnosis and treatment 
+but offer other services such as screening for symptoms of TB and 
+referring to hubs for further treatment. The majority of private labora­
+tories are spokes providing only screening and follow-up monitoring, 
+whereas only a few fit into the “hub” category. 
+Within this model, IHVN engages private laboratories (both stand- 
+alone laboratories and those within hospital settings, also including 
+faith-based organizations (FBOs), and private-for-profit (PFPs)) that 
+have capacity for diagnosis and GeneXpert machines as hubs. Other 
+entities such as community pharmacists, patent medicine vendors, 
+traditional birth attendants (or healers), and standalone laboratories (i. 
+e., private diagnostic labs not embedded within a health facility) are 
+engaged as spokes. 
+4. Current approach to private laboratory engagement 
+Firstly, state and local governments engage with umbrella bodies, 
+associations, and sub-recipients (SRs) to create a list of existing private 
+facilities. After visiting and assessing these facilities for their viability, 
+infrastructure, and willingness to collaborate, some facilities are 
+selected based on set criteria for signing a memorandum of under­
+standing (MoU). This tripartite MoU is signed between the private fa­
+cility, IHVN, and the NTBLCP to cover the terms of engagement vis-`a-vis 
+the responsibilities of each party. Next, GeneXpert machines, cartridges, 
+microscopes, reagents, and recording and reporting tools – all procured 
+by the NTBLCP using Global Fund funding – are deployed to the private 
+facility. Thus, the facility is automatically integrated into the national 
+commodity distribution network and all engagements are done in 
+conjunction with the local government TB supervisor and state TB 
+program team (Fig. 2). Following this, under GF funding, SRs (overseen 
+by IHVN) conduct training of the facility staff through hands-on support 
+and supervision. National TB Program training modules that are used to 
+train employees in the public sector are also used for these sessions. 
+These formal didactic training sessions help educate, inform, and train 
+the staff about the National Program guidelines and international 
+standards of TB care. 
+In addition to training of the staff, capital for infrastructure and 
+electricity (e.g., solar power) is crucial. Once operational, the private 
+laboratories conduct diagnostic tests and document the results in the 
+NTBLCP recording and reporting (R&R) tools. GeneXpert machines are 
+equipped with GxAlert, a connectivity software that can greatly improve 
+the TB test reporting times and information sharing. Thus, GxAlert is 
+monitored weekly to track utilization of machines. Since these private 
+laboratories are paid incentives by IHVN from GF funding, they are not 
+expected to charge the patient any fee for tests conducted. Tests are 
+incentivized at an agreed fee based on the volume of tests conducted, for 
+instance, $2.50 per test for the GeneXpert MTB/RIF assay and $1.00 per 
+follow-up AFB microscopy test. This fee was based on an SR-conducted 
+survey of the amount charged per test by laboratories within commu­
+nities. Only the laboratories that send referrals receive reagents and 
+consumables from IHVN under GF funding. 
+Table 1 
+Distribution of GeneXpert and AFB microscopy in the public and private sectors.   
+Q2 2021 
+Q4 2021 
+GeneXpert Machines 
+Public sector 
+356 
+420 
+Private Sector 
+49 
+49  
+• Private Stand-alone 
+6 
+6  
+• Faithbased organization (FBO) 
+43 
+43  
+• Private for Profit 
+– 
+– 
+Total no. of GeneXpert machines 
+405 
+420 
+AFB Microscopy 
+Public sector 
+2576 
+2576 
+Private Sector 
+424 
+424  
+• Private Stand-alone 
+381 
+375  
+• FBO 
+43 
+43  
+• Private For profit 
+NA 
+NA 
+Total AFB Microscopy sites 
+3000 
+3000 
+Total Linkage Coordinators* 
+425 
+433 
+*Personnel who coordinate referrals between the PPM facilities and laboratories 
+Table 2 
+Contribution from Private Labs.  
+Tests conducted in private labs* 
+2018 
+2019 
+2020 
+Q2 2021 
+Culture 
+4536 
+2900 
+2190 
+1460 
+DST 
+959 
+1098 
+878 
+595 
+GeneXpert 
+1381 
+5782 
+9208 
+10,944 
+Sputum smear microscopy 
+2267 
+1455 
+1095 
+737 
+* These data are from Zankli and El-Lab alone which are 2 of the biggest stand- 
+alone private laboratories 
+T. Ali et al.</div></details>
+
+    <label>Generated Query:</label>
+    <div>What roles do private laboratories and community health structures play in the "Hub and Spoke" model for tuberculosis service delivery as illustrated in Fig. 1?</div>
+
+    <label>Relevance Score:</label>
+    <select data-key="PMC10130621_figure_1" onchange="saveScore(event)">
+        <option value="">Select...</option>
+        <option value="3">3 - Excellent</option>
+        <option value="2">2 - Good</option>
+        <option value="1">1 - Weak</option>
+        <option value="0">0 - Irrelevant</option>
+    </select>
+
+    <label>Comment (optional):</label>
+    <textarea data-key="PMC10130621_figure_1_comment" onchange="saveScore(event)" rows="3"></textarea>
+</div>
+
+<div class="qa-block">
+    <label>Domain:</label>
+    <div>biology</div>
+
+    <label>PDF ID:</label>
+    <div>PMC10204847</div>
+
+    <label>Figure:</label>
+    <img src="figures/PMC10204847-Table3-1.png" alt="Figure not found">
+
+    <label>Caption:</label>
+    <div>Table 3. Comparison of clinical outcome data of patients during 3-month follow-up.</div>
+
+    <label>Context:</label>
+    <details><summary>3
+Rev Assoc Med Bras. 2023;69(5):e20221437
+Ahmet, Y. et al.
+New ischemic lesions...</summary><div>3
+Rev Assoc Med Bras. 2023;69(5):e20221437
+Ahmet, Y. et al.
+New ischemic lesions were detected in 29 (74.4%) 
+patients in the open-cell stent group and 10 (38.4%) 
+patients in the closed-cell stent group, and they were sig-
+nificantly higher in the open-cell group (p=0.004). No sig-
+nificant difference was identified between the two groups 
+in terms of stent thrombosis, restenosis, and major cardiac 
+and cerebrovascular events within the first 3 months post-
+operatively (Table 3).
+DISCUSSION
+In this study, we found that the rate of new ischemic lesion 
+development in diffusion MRI was significantly lower in patients 
+undergoing closed-cell stenting.
+ Table 1. Comparison of patients’ demographic data and vascular 
+risk factors.
+HT: hypertension; DM: diabetes mellitus; HL: hyperlipidemia; CAD: coronary 
+artery disease.
+Open-cell 
+stent n=39
+Closed-cell 
+stent n=26
+p
+Age
+68.02±11.45
+67.42±9.08
+0.82 
+Gender M/F
+25/14
+20/6
+0.27 
+HT n (%)
+28 (71.8)
+19 (73.1)
+0.91 
+DM
+18 (46.2)
+13 (50)
+0.76 
+HL
+26 (66.7)
+20 (76.9)
+0.37 
+CAD
+17 (43.6)
+11 (42.3)
+0.91 
+Previous stroke
+14 (35.9)
+11 (42.3)
+0.60 
+Smoker
+20 (51.3)
+12 (46.2)
+0.68 
+Figure 1. Flowchart.</div></details>
+
+    <label>Generated Query:</label>
+    <div>What is the percentage of patients who developed new ischemic lesions in the open-cell stent group compared to the closed-cell stent group, as reported in Table 3?</div>
+
+    <label>Relevance Score:</label>
+    <select data-key="PMC10204847_table_3" onchange="saveScore(event)">
+        <option value="">Select...</option>
+        <option value="3">3 - Excellent</option>
+        <option value="2">2 - Good</option>
+        <option value="1">1 - Weak</option>
+        <option value="0">0 - Irrelevant</option>
+    </select>
+
+    <label>Comment (optional):</label>
+    <textarea data-key="PMC10204847_table_3_comment" onchange="saveScore(event)" rows="3"></textarea>
+</div>
+
+<div class="qa-block">
+    <label>Domain:</label>
+    <div>biology</div>
+
+    <label>PDF ID:</label>
+    <div>PMC10117373</div>
+
+    <label>Figure:</label>
+    <img src="figures/PMC10117373-Figure7-1.png" alt="Figure not found">
+
+    <label>Caption:</label>
+    <div>Figure 7. The area shown was treated with just CO2 laser resurfacing and then biopsied at postprocedure Day 4.</div>
+
+    <label>Context:</label>
+    <details><summary>6                                                                               ...</summary><div>6                                                                                                                                       
+Aesthetic Surgery Journal Open Forum
+monocytes, polymorphonuclear neutrophils, and likely oth­
+er mediators of the innate immune system throughout the 
+dermis and reticular dermis. The epidermal layer remained 
+interrupted with interspersed fibrin and serum forming a 
+crust over the dermis. This can be seen in Figure 8 biopsies 
+(CO2 lasering and microneedling at POD4). Historically, 
+practitioners have avoided such an aggressive (combined) 
+treatment regimen due to the associated pain and pro­
+longed recovery time. It was exactly this concern that 
+prompted the addition of autologous nanofat to the treat­
+ment algorithm as a “rescue” adjuvant: rescue from both 
+pain and prolonged recovery time.
+The molecular mechanisms for the procedural pain asso­
+ciated with CO2 lasering and microneedling are complex. 
+Nociceptors are primary afferent neurons which transmit 
+noxious stimuli to the brain. These neurons can be activat­
+ed by both thermal and mechanical injury. It was found that 
+pain from exposure to elevated temperatures, as experi­
+enced with the CO2 laser is generated by activation of 
+the transient receptor potential (TRP) family of nocicep­
+tors.16 In the case of CO2 laser treatments, thermal injury 
+above 43° centigrade activates the TRP nociceptors which 
+use medium (A-delta) to small diameter (C-fibers) axons to 
+transmit the signal of pain to the central nervous system. 
+The deep thermal injury from CO2 lasering induces an inju­
+ry pattern which often results in painful response which can 
+last for days due to the thermally injured nerve endings in 
+the reticular and dermal layers.17 On the other hand, the pa­
+tient experience during and after a microneedling session 
+is mostly a pain-free experience with the exception of 
+mild discomfort experienced during the actual treatment.
+Adult adipose tissue contains progenitor cells. These 
+progenitor cells are termed adipose-derived stem cells 
+(ASCs) and have the capacity for multilineage differentia­
+tion.18 SVF is a component of lipoaspirate collected during 
+the preparation of nanofat and contains a large population 
+of the ASCs, as well as other mesenchymal progenitor 
+cells, leukocyte subtypes, pericytes, and vascular smooth 
+muscle cells. SVF is a reservoir of cells with regenerative 
+and healing capabilities; they have paracrine actions that 
+may stimulate angiogenesis, modulate inflammation, and 
+act as antioxidants.19-21
+Autologous nanofat may therefore contain mediators 
+which ameliorate nociceptor pain response through key 
+neuronal kinases present in the milieu of nanofat. It has 
+been recently hypothesized that these kinases may modu­
+late nociceptor firing through phosphorylating pain trans­
+ducing ion channels thereby reducing perceived pain.22,23
+When autologous nanofat was added to our treatment 
+protocol, the resultant clinical experience for the patient 
+was virtually pain free. This is reported universally and im­
+mediately in our patient cohort with 0/10 pain scores at 
+posttreatment Days 0, 3, and 6 during postprocedure eval­
+uation and questioning. This is in contrast with the results of 
+Batra et al who performed a prospective study of patient 
+experiences after laser resurfacing, and patients reported 
+discomfort for a mean of 10.9 days postoperatively.24 The 
+pain blocking effect of the nanofat seems not only to 
+have an immediate effect but also a sustained effect with 
+virtually no pain experienced throughout the recovery pro­
+cess. This may indicate that the benefits of nonfat applica­
+tion may extend beyond the temporary humoral (innate 
+immune response) benefits and possibly include cellular el­
+ements (adaptive immune response) activated as a result of 
+ruptured adipose cells. It is quite possible that intact SVF or 
+mesenchymal stem cells also accelerate the recovery pro­
+cess and repair the injured nerve endings.25,26
+During the microneedling procedure, tens of thousands 
+of microchannels are created extending down 2.5 mm 
+through the papillary dermis into the reticular dermis. 
+Figure 4. Representation of tissue biopsied as control with no 
+treatment.
+Figure 5. The area shown underwent microneedling and 
+autologous nanofat and immediate biopsy after treatment.</div></details>
+
+    <label>Generated Query:</label>
+    <div>What histological features are observed in the tissue biopsied from the area treated with CO2 laser resurfacing at postprocedure Day 4, as depicted in Figure 7?</div>
+
+    <label>Relevance Score:</label>
+    <select data-key="PMC10117373_figure_7" onchange="saveScore(event)">
+        <option value="">Select...</option>
+        <option value="3">3 - Excellent</option>
+        <option value="2">2 - Good</option>
+        <option value="1">1 - Weak</option>
+        <option value="0">0 - Irrelevant</option>
+    </select>
+
+    <label>Comment (optional):</label>
+    <textarea data-key="PMC10117373_figure_7_comment" onchange="saveScore(event)" rows="3"></textarea>
+</div>
+
+<div class="qa-block">
+    <label>Domain:</label>
+    <div>biology</div>
+
+    <label>PDF ID:</label>
+    <div>PMC10220409</div>
+
+    <label>Figure:</label>
+    <img src="figures/PMC10220409-Figure3-1.png" alt="Figure not found">
+
+    <label>Caption:</label>
+    <div>Fig. 3. Computed tomography of the chest (axial view) showing mediastinal shift with right atrial compression.</div>
+
+    <label>Context:</label>
+    <details><summary>Respiratory Medicine Case Reports 44 (2023) 101868
+2
+J.J. Sykes IV et al.
+Fig. 1...</summary><div>Respiratory Medicine Case Reports 44 (2023) 101868
+2
+J.J. Sykes IV et al.
+Fig. 1. Computed tomography of the chest (coronal view) showing a right upper lobe cavitation and endobronchial spread of pulmonary tuberculosis diagnosis, 7 years
+prior to presentation.
+Fig. 2. Chest x-ray demonstrating a large, right lung ‘white out’ consistent with tension hydrothorax with tracheal deviation and mediastinal shift.
+2. Case description
+A 74-year-old male with a history of tuberculosis with known cavitary lesion (Fig. 1) and 75 pack-year smoking history presented
+to a local emergency department with a one-week history of dyspnea on exertion and unintentional weight loss. He was afebrile with
+sinus tachycardia at 120 beats per minute, respiratory rate of 22 respirations per minute, blood pressure of 166/89 mmHg, and oxy-
+gen saturation of 94% on room air. Physical exam revealed scant expiratory wheezing on the left lung field and markedly diminished
+breath sounds and dullness to percussion on the right posterior thorax. A chest x-ray (CXR) was notable for complete opacification of
+the right hemithorax (Fig. 2). Computed tomography (CT) of the chest revealed mass effect on right atrium and right paratracheal
+lymphadenopathy. Point of care ultrasound (POCUS) prior to 14-Fr tube thoracostomy revealed right atrial and ventricular collapse
+during cardiac cycle and a large volume complex-homogenous pleural effusion with inverted right diaphragm (Figs. 3 and 4A, Suppl
+1,2). During the procedure, 3500 mL of bloody-appearing fluid was drained and repeat POCUS revealed normal lung volumes and di-</div></details>
+
+    <label>Generated Query:</label>
+    <div>What specific findings related to mediastinal shift and right atrial compression are illustrated in the computed tomography axial view presented in Fig. 3?</div>
+
+    <label>Relevance Score:</label>
+    <select data-key="PMC10220409_figure_3" onchange="saveScore(event)">
+        <option value="">Select...</option>
+        <option value="3">3 - Excellent</option>
+        <option value="2">2 - Good</option>
+        <option value="1">1 - Weak</option>
+        <option value="0">0 - Irrelevant</option>
+    </select>
+
+    <label>Comment (optional):</label>
+    <textarea data-key="PMC10220409_figure_3_comment" onchange="saveScore(event)" rows="3"></textarea>
+</div>
+
+<div class="qa-block">
+    <label>Domain:</label>
+    <div>biology</div>
+
+    <label>PDF ID:</label>
+    <div>PMC10026037</div>
+
+    <label>Figure:</label>
+    <img src="figures/PMC10026037-Figure2-1.png" alt="Figure not found">
+
+    <label>Caption:</label>
+    <div>Fig. 2. Risk of Bias (RoB) plot. Circles are colour coded with green indicating low RoB, yellow indicating some concerns and red indicating a high RoB. The symbols �+�, �?� and �-� indicate the same RoB-grades as the colours. (For interpretation of the references to colour in this figure legend, the reader is referred to the web version of this article.)</div>
+
+    <label>Context:</label>
+    <details><summary>NeuroImage: Clinical 38 (2023) 103372
+3
+2.5. Statistical methods 
+2.5.1. Meta-an...</summary><div>NeuroImage: Clinical 38 (2023) 103372
+3
+2.5. Statistical methods 
+2.5.1. Meta-analysis and meta-regression 
+A random effects model was used for meta-analyses with heteroge­
+neity variance calculated using the restricted maximum likelihood 
+estimator (REML) (Viechtbauer, 2005). A small sample bias corrected 
+standardized mean difference was used (Hedges’ g), with exact 
+formulae. Study weights were determined using the inverse variance 
+method. A p-value < 0.05 was considered statistically significant. Het­
+erogeneity was explored further using meta-regression. 
+2.5.2. Meta-correlation 
+For meta-correlation between cSC CSA and LoI, coefficients were 
+retrieved from two articles (Jutzeler et al., 2016; Lundell et al., 2011). 
+For three articles, corresponding Spearman’s ρ were calculated manu­
+ally based on supplementary information (Kikkert et al., 2021; Mesbah 
+et al., 2021) or through information provided by study authors through 
+correspondence (David et al., 2021). In four articles (Azzarito et al., 
+2020; Freund et al., 2013, 2011b; Pfyffer et al., 2020), cSC CSA and 
+corresponding LoI was retrieved using WebPlotDigitizer (Rohatgi, 2021) 
+after which Spearman’s ρ was calculated. For one of these articles pre­
+senting longitudinal data, an averaged cSC CSA per participant was 
+calculated by averaging cSC CSA at the different studied timepoints 
+(Freund et al., 2013). Articles with more complex correlation analyses or 
+models, or in which correlations were presented for subgroups of PwSCI, 
+were not included (Sangari et al., 2019; Ziegler et al., 2018) unless in­
+dividual cSC CSA and corresponding LoI could be extracted (Azzarito 
+et al., 2020). For Azzarito et al (2020), the correlation between level and 
+C2 cSC CSA was not available, rather, the correlation between level and 
+average cSC CSA for C1-C4 was provided. As the C1-C4 average cSC CSA 
+is a reasonable estimate of C2 cSC CSA, these datapoints were included 
+in the meta-correlation. 
+Studies with n < 10 were not included in the meta-correlation. Only 
+articles with Spearman’s ρ were included in the meta-correlation using 
+Fisher’s zr-transformation (Sheshkin, 2000). To avoid including articles 
+with different measures of correlation in the analysis, one article pre­
+senting Pearson’s r (Lundell et al., 2011) was excluded following 
+sensitivity analysis. Similar to the cSC CSA meta-analysis, a random 
+effects model was used and heterogeneity variance calculated using 
+REML (Viechtbauer, 2005). Study weights were determined using the 
+inverse variance method. A p-value < 0.05 was considered statistically 
+significant. 
+2.5.3. Longitudinal atrophy model 
+Data points from studies with available individual cSC CSA and TSI 
+values were used. Models were fitted using either TSI or natural loga­
+rithm TSI (lnTSI) as regressor. Model selection was done using the 
+Akaike Information Criteria (AIC). A p-value < 0.05 was considered 
+statistically significant. 
+2.5.4. Multiple regression 
+Multiple regression was conducted using LoI as a discrete variable. 
+AIS-categories, sex, and MRI-contrast were re-coded as dummy vari­
+ables. A p-value < 0.05 was considered statistically significant. 
+2.5.5. Risk of bias assessment 
+Risk of bias (RoB) was assessed in all included articles. The core 
+criteria from a previously published RoB-tool were used with 
+Fig. 1. PRISMA (Preferred Reporting Items for Systematic Reviews and Meta-Analyses) flow diagram depicting the literature selection process. A represents the 
+number of initial hits and B represents the number of non-duplicate new hits retrieved with the final search. 
+C. Trolle et al.</div></details>
+
+    <label>Generated Query:</label>
+    <div>What percentage of studies included in the Risk of Bias (RoB) assessment exhibit a low risk of bias in the overall RoB category, as indicated by the color coding in the provided figure?</div>
+
+    <label>Relevance Score:</label>
+    <select data-key="PMC10026037_figure_2" onchange="saveScore(event)">
+        <option value="">Select...</option>
+        <option value="3">3 - Excellent</option>
+        <option value="2">2 - Good</option>
+        <option value="1">1 - Weak</option>
+        <option value="0">0 - Irrelevant</option>
+    </select>
+
+    <label>Comment (optional):</label>
+    <textarea data-key="PMC10026037_figure_2_comment" onchange="saveScore(event)" rows="3"></textarea>
+</div>
+
+<div class="qa-block">
+    <label>Domain:</label>
+    <div>biology</div>
+
+    <label>PDF ID:</label>
+    <div>PMC10149415</div>
+
+    <label>Figure:</label>
+    <img src="figures/PMC10149415-Figure5-1.png" alt="Figure not found">
+
+    <label>Caption:</label>
+    <div>Fig. 5. Topographical differences in ATN classification. (A) Group-level mean topographies of Amyloid negative (A-) and Amyloid positive (A + ) subjects. (B) Group-level mean topographies of SCD or MCI subjects due to Alzheimer�s Disease (AD pathology) and not due to Alzheimer�s Disease (No AD-pathology). In all panels, the significance of the corresponding statistical test (see section 2.7) is represented as follow: * p < 0.05, ** p < 0.01, *** p < 0.001.</div>
+
+    <label>Context:</label>
+    <details><summary>NeuroImage: Clinical 38 (2023) 103407
+8
+Fig. 4. Microstate metrics. (A) Grand-av...</summary><div>NeuroImage: Clinical 38 (2023) 103407
+8
+Fig. 4. Microstate metrics. (A) Grand-average microstate maps obtained by clustering single-subject topographies. (B) Example global field power (GFP) time courses 
+for one HC (upper), one SCD subject (middle) and one MCI subjects (lower), in 2 s of continuous EEG signal. The GFP course is colored based on the active microstate 
+in that time-point (Blue – Microstate A, Orange – Microstate B, Yellow – Microstate C, Purple – Microstate D). Qualitatively more prominence of the Microstate C can 
+be observed in the MCI subject compared to the SCD one, as well as an overall less complex pattern of transitions. (C) Duration distributions in the three groups for 
+each pair of microstates. The value is expressed as fraction of total time in which the EEG signal is covered by one microstate. (D) Frequency distribution of in the 
+three groups for each pair of microstates, expressed as number of times the microstate appears per second. (E) Differences in transition probabilities among groups. 
+The dashed arrow indicates that the transition from microstate at the base of the arrow is not different from the one at the tip of the arrow. A red arrow indicates a 
+statistical increase in the pairwise comparison, while a blue arrow indicates a decrease in the transition probability (F) Lempel-Ziv complexity (left) and Hurst 
+exponent (right) in the two groups. In all panels, the significance of the corresponding statistical test (see section 2.6) is represented as follow: * p < 0.05, ** p < 0.01, 
+*** p < 0.001. In violin plots the inner thick line represents the interquartile range of the distribution; the thin line shows the lower/upper adjacent values (1st 
+quartile −1.5 IQR and 3rd quartile + 1.5 IQR respectively). Shaded area represents the distribution of the data, as computed by kernel density estimate, and each 
+datapoint is represented inside as a dot. (For interpretation of the references to colour in this figure legend, the reader is referred to the web version of this article.) 
+M. Lassi et al.</div></details>
+
+    <label>Generated Query:</label>
+    <div>What are the significant differences in the group-level mean topographies between Amyloid negative (A-) and Amyloid positive (A+) subjects as indicated by the statistical significance in Fig. 5?</div>
+
+    <label>Relevance Score:</label>
+    <select data-key="PMC10149415_figure_5" onchange="saveScore(event)">
+        <option value="">Select...</option>
+        <option value="3">3 - Excellent</option>
+        <option value="2">2 - Good</option>
+        <option value="1">1 - Weak</option>
+        <option value="0">0 - Irrelevant</option>
+    </select>
+
+    <label>Comment (optional):</label>
+    <textarea data-key="PMC10149415_figure_5_comment" onchange="saveScore(event)" rows="3"></textarea>
+</div>
+
+<div class="qa-block">
+    <label>Domain:</label>
+    <div>biology</div>
+
+    <label>PDF ID:</label>
+    <div>PMC10149415</div>
+
+    <label>Figure:</label>
+    <img src="figures/PMC10149415-Figure3-1.png" alt="Figure not found">
+
+    <label>Caption:</label>
+    <div>Fig. 3. Network metrics. (A) Average node strength. (B) Weighted clustering coefficient. (C) Weighted characteristic path length. (D) Small-world index (?). In all panels, the significance of the corresponding statistical test (see Methods) is represented as follow: * p < 0.05, ** p < 0.01, *** p < 0.001. In violin plots the inner thick line represents the interquartile range of the distribution; the thin line shows the lower/upper adjacent values (1st quartile ? 1.5 IQR and 3rd quartile + 1.5 IQR respectively). Shaded area represents the distribution of the data, as computed by kernel density estimate, and each datapoint is represented inside as a dot.</div>
+
+    <label>Context:</label>
+    <details><summary>NeuroImage: Clinical 38 (2023) 103407
+6
+distribution generated by randomly shuff...</summary><div>NeuroImage: Clinical 38 (2023) 103407
+6
+distribution generated by randomly shuffling the label of single-subjects 
+maps n times (we chose n = 10000). For each similarity-matched set of 
+microstates, we compared them using multi-group TANOVA. After 
+assessing differences in the three groups, pairwise post-hoc comparison 
+were performed using the TANOVA test (Murray et al., 2008). The 
+TANOVA test works in the same way as the multi-group version, but 
+simply compares pairwise GMD of the given maps. 
+Furthermore, on the subset of patients having CSF biomarkers, to 
+explore the relation between CSF biomarkers and microstate topogra­
+phies, we computed the TANOVA dissimilarity based on ATN classifi­
+cation (Ebenau et al., 2020). Specifically, we compared A + with A- 
+patients, as well as subjects having at least two positive factors (one of 
+them being A+, defined as confirmed Alzheimer’s pathology) with those 
+that had not the confirmed Alzheimer’s pathology. 
+From the back-fitted microstate signals, we obtained a discrete 
+sequence by only considering transition between states and we 
+computed several descriptors for each subject. Specifically, we extracted 
+each microstate’s coverage, namely the percentage of time a given 
+microstate remains active over the total time. We also computed the 
+occurrence per second of each microstate. From the transition sequence, 
+that is the sequence of transitions from a microstate to the other, we 
+computed transition probabilities. Transition probabilities tij were 
+defined as the probability of passing to microstate j, given the current 
+state is microstate i. We then computed the non-linear complexity of the 
+transitioning sequence by means of the Lempel-Ziv compression algo­
+rithm. Lempel-Ziv complexity is an index of the richness of a sequence 
+with a finite number of generating elements (in our case, microstate 
+labels). It measures the number of “sub-words” that can be found in the 
+entire sequence. The higher the Lempel-Ziv complexity, the more com­
+plex is the signal. We computed this measure of complexity by 
+measuring the length of the encoding dictionary of the sequence, by 
+means of the zlib Python package (after removal of the Huffman coding 
+component) and we normalized it by the total length of the signal to 
+account for sequence length’s differences. Finally, we computed the 
+Hurst exponent of the microstate sequence, as described for EEG mi­
+crostates (Van de Ville et al., 2010), using the implementation in the 
++microstate toolbox (Tait and Zhang, 2022). The Hurst exponent de­
+scribes the long-term memory of the sequence, with a value of 0.5 
+indicating a random-walk sequence, and value of 1 indicating a totally 
+correlated sequence. 
+2.7. Statistical tests 
+For each domain of variables (spectral, network, microstates) taken 
+into account, normality was assessed by Shapiro-Wilk test. When the 
+domain displayed normal behavior in most variables, we used one-way 
+ANOVA to compare the three groups, followed by t-test post-hoc tests for 
+pairwise comparisons. Otherwise, we used the non-parametric Kruskal- 
+Wallis test to compare the three groups, followed by Wilcoxon rank sum 
+post-hoc tests to compare medians pairwise. All post-hoc comparisons 
+were corrected with the Bonferroni method. We used η2 as a measure of 
+the effect size of either ANOVA or Kruskal-Wallis tests, and Cohen’s d as 
+a measure of the effect size of the pairwise comparisons. 
+All analysis were performed with custom scripts in Matlab 2020b, 
+using the EEGLAB toolbox and other plugins where specified. 
+3. Results 
+3.1. PSD and network metrics 
+First, we addressed the spectral differences among groups. Overall, 
+the three conditions displayed differences in the delta band relative 
+power and, to a lesser extent, in the alpha peak relative power, with MCI 
+displaying the strongest delta and the weakest alpha (Fig. 2A). 
+Statistically, the differences were significant for the delta band 
+(ANOVA F-statistic = 3.29, p = 0.041, η2 = 0.052), but not in the alpha 
+band (ANOVA F-statistic = 2.24, p = 0.111, η2 = 0.036). Post-hoc testing 
+between group pairs in the delta band did not reveal any significant 
+difference at the average power level (t-test post-hoc, HC vs. SCD: p =
+0.707, Cohen’s d = 0.25, HC vs. MCI: p = 0.063, Cohen’s d = 0.64, SCD 
+vs. MCI: p = 0.163, Cohen’s d = 0.385). We then repeated the com­
+parison dividing the scalp into six ROIs (see Methods section 2.3 for 
+Fig. 2. Power Spectral Density (PSD) analysis. (A) Mean relative power over SCD (red curve) and MCI (blue curve) groups, averaged across all EEG channels. The 
+value of PSD is expressed in decibel in the frequency range 1–30 Hz. Solid lines represent mean value, while shaded areas show the 95% confidence interval of the 
+PSD distribution. (B) Topographies of power distributions in the two conditions in four frequency bands: delta (1–4 Hz, upper left), theta (4–8 Hz, upper right), alpha 
+(8–13 Hz, lower left), beta (13–30 Hz, lower right). Topographies are shown by using the 10/20 standard coordinates on the MNI template. Black lines within the 
+topography represent the edges of the defined ROIs. Power is expressed as the percentage of band power compared to the total power in the range 1–48 Hz. Colorbar 
+lower and upper bounds are set to the 5th and 95th percentile of the power distribution respectively. In all panels, the significance of the corresponding statistical test 
+(see Methods) is represented as follow: * p < 0.05, ** p < 0.01, *** p < 0.001. (For interpretation of the references to colour in this figure legend, the reader is 
+referred to the web version of this article.) 
+M. Lassi et al.</div></details>
+
+    <label>Generated Query:</label>
+    <div>What are the average values of node strength, clustering coefficient, characteristic path length, and small-world index for the HC, SCD, and MCI groups as presented in Fig. 3?</div>
+
+    <label>Relevance Score:</label>
+    <select data-key="PMC10149415_figure_3" onchange="saveScore(event)">
+        <option value="">Select...</option>
+        <option value="3">3 - Excellent</option>
+        <option value="2">2 - Good</option>
+        <option value="1">1 - Weak</option>
+        <option value="0">0 - Irrelevant</option>
+    </select>
+
+    <label>Comment (optional):</label>
+    <textarea data-key="PMC10149415_figure_3_comment" onchange="saveScore(event)" rows="3"></textarea>
+</div>
+
+<div class="qa-block">
+    <label>Domain:</label>
+    <div>biology</div>
+
+    <label>PDF ID:</label>
+    <div>PMC10117373</div>
+
+    <label>Figure:</label>
+    <img src="figures/PMC10117373-Figure4-1.png" alt="Figure not found">
+
+    <label>Caption:</label>
+    <div>Figure 4. Representation of tissue biopsied as control with no treatment.</div>
+
+    <label>Context:</label>
+    <details><summary>Claytor et al                                                                   ...</summary><div>Claytor et al                                                                                                                                                                                  
+5
+with microneedling and nanofat application. The result as 
+seen in Figure 13 was a significant reduction in perineural 
+inflammation, as indicated by the arrow.
+DISCUSSION
+As the aging process advances, the epidermis thins, gly­
+cosaminoglycans, collagen, and elastin are diminished at 
+the dermal layer, and fine lines and wrinkles begin to 
+form. As facial rejuvenation techniques continue to evolve, 
+the modern discerning patient is seeking minimally inva­
+sive methods to deliver a youthful appearance with rapid 
+recovery and minimal pain.
+Historically, microneedling or lasering has been used as 
+a mainstay for facial rejuvenation through mechanical or 
+thermal tissue modulation, respectively. These methods 
+stimulate inflammation and collagen production. The 
+more robust the treatment, the more prolonged the ad­
+verse side effects, such as hyperemia and pain both result­
+ing in a delay in the resumption of baseline social activity.
+It is acknowledged that skin differs between body parts 
+and gender. Our use of skin from the medial aspect of 
+the upper arm in a male patient is an initial attempt to better 
+understand the physiologic responses to our novel treat­
+ment algorithm. Future studies are planned where histolog­
+ic samples will be from the actual areas of facial treatment 
+in the female patients. The single (control) patient tissue bi­
+opsies did however allow for a basic understanding of hu­
+man tissue biologic response to the combination of thermal 
+trauma from vaporization of water containing cells by the 
+CO2 laser treatment followed immediately by mechanical 
+trauma of microneedling inducing a skin injury pattern of 
+high magnitude and the contribution of autologous nanofat 
+to accelerated recovery. The treatment resulted in signifi­
+cant extra-capillary extravasation of red blood cells, 
+A
+B
+D
+E
+C
+Figure 3. A 67-year-old female shown (A) preoperative, (B) 1 day posttreatment, (C) 2 weeks posttreatment, (D) 3 months 
+posttreatment, and (E) 6 months posttreatment.</div></details>
+
+    <label>Generated Query:</label>
+    <div>What histological changes are observed in the tissue biopsies taken as control, particularly in relation to the effects of microneedling and CO2 laser treatment, as indicated in the provided figure?</div>
+
+    <label>Relevance Score:</label>
+    <select data-key="PMC10117373_figure_4" onchange="saveScore(event)">
+        <option value="">Select...</option>
+        <option value="3">3 - Excellent</option>
+        <option value="2">2 - Good</option>
+        <option value="1">1 - Weak</option>
+        <option value="0">0 - Irrelevant</option>
+    </select>
+
+    <label>Comment (optional):</label>
+    <textarea data-key="PMC10117373_figure_4_comment" onchange="saveScore(event)" rows="3"></textarea>
+</div>
+</body></html>

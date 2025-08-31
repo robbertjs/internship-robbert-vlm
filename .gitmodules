@@ -1,0 +1,3 @@
+[submodule "external/colpali"]
+	path = external/colpali
+	url = https://github.com/robbertjs/Elsevier-Evaluation.git

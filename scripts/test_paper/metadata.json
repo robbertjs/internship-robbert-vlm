@@ -1,0 +1,181 @@
+[{
+  "caption": "Figure 8, Collision induced dissociation mass spectra of ions present at 417 m/z (A) and 433 m/z (B). The red points indicate literature values defined by Moreell et al. 2010, with differences in RI attributed to a different instrument being used with different settings and collision parameters. Both ions fragment into patterns previously seen in other lignin studies, with potential candidates highlighted in C).",
+  "captionBoundary": {
+    "x1": 109.44290161132812,
+    "x2": 488.103759765625,
+    "y1": 677.8410034179688,
+    "y2": 713.874267578125
+  },
+  "figType": "Figure",
+  "imageText": [],
+  "name": "8",
+  "page": 10,
+  "regionBoundary": {
+    "x1": 178.56,
+    "x2": 402.24,
+    "y1": 403.68,
+    "y2": 671.04
+  },
+  "renderDpi": 150,
+  "renderURL": "output/chem_figures_batch_0110.26434_chemrxiv-2023-gvj9p-Figure8-1.png"
+}, {
+  "caption": "Figure 4, Histogram of heteroatomic classes of lignin-like compounds in the negative control and laccase treated samples. Panels A), B) and C) represent CHOx, CHOxS1 and CHOxS2 ions with time points shown from top to bottom. There are significant falls in the number of CHOx and CHOxS2 compounds after 24 hours of laccase treatment and no noticeable changes in the number of CHOxS1 compounds. Error bars represent the standard deviation of the number of ions in each heteroatomic class.",
+  "captionBoundary": {
+    "x1": 107.04043579101562,
+    "x2": 510.1661376953125,
+    "y1": 363.20489501953125,
+    "y2": 415.3151550292969
+  },
+  "figType": "Figure",
+  "imageText": [],
+  "name": "4",
+  "page": 6,
+  "regionBoundary": {
+    "x1": 92.64,
+    "x2": 521.28,
+    "y1": 78.72,
+    "y2": 354.24
+  },
+  "renderDpi": 150,
+  "renderURL": "output/chem_figures_batch_0110.26434_chemrxiv-2023-gvj9p-Figure4-1.png"
+}, {
+  "caption": "Figure 7, NMR spectra of the A) negative control and B) the laccase treated Metgen Fraction 3 lignin. Peaks corresponding to protons within different linkages have been circled, with their corresponding location in their respective linkages highlighted with letters and shown in panel C. The peaks are coloured according to each linkage, with methoxyl peaks shaded in orange, β-O-4 linkages in blue and β-β linkages in pink. Integral values for the γ1, γ2, α and β protons in the ββ linkage, pink, for the laccase treated lignin were lower by 64.0%±10.0, 44.7%±8.7, 50.0%±10.6 and 48.7%±2.1 respectively compared to the negative control. However, integral values for the α and β protons for β-O-4 linkages fell by only 0.848%±6.2 and 3.23%±7.0 compared to the negative control.",
+  "captionBoundary": {
+    "x1": 96.48175811767578,
+    "x2": 518.8638916015625,
+    "y1": 627.9207153320312,
+    "y2": 696.23388671875
+  },
+  "figType": "Figure",
+  "imageText": [],
+  "name": "7",
+  "page": 9,
+  "regionBoundary": {
+    "x1": 97.92,
+    "x2": 499.2,
+    "y1": 298.56,
+    "y2": 612.0
+  },
+  "renderDpi": 150,
+  "renderURL": "output/chem_figures_batch_0110.26434_chemrxiv-2023-gvj9p-Figure7-1.png"
+}, {
+  "caption": "Table 2, Reaction conditions for lignin digestion experiments.",
+  "captionBoundary": {
+    "x1": 93.60000610351562,
+    "x2": 256.649658203125,
+    "y1": 403.4167175292969,
+    "y2": 407.4000244140625
+  },
+  "figType": "Table",
+  "imageText": ["Lignin", "(METNIN™", "Macro", "Soluble)", "2.5", "g", "L-1", "MetGen", "Laccase", "3.1", "U", "mL-1*", "200", "mM", "Ammonium", "Acetate", "pH", "9.5", "20", "mM", "Reagent", "Final", "Concentration"],
+  "name": "2",
+  "page": 12,
+  "regionBoundary": {
+    "x1": 91.67999999999999,
+    "x2": 520.3199999999999,
+    "y1": 409.91999999999996,
+    "y2": 459.35999999999996
+  },
+  "renderDpi": 150,
+  "renderURL": "output/chem_figures_batch_0110.26434_chemrxiv-2023-gvj9p-Table2-1.png"
+}, {
+  "caption": "Figure 5, van Krevelen diagrams of the undigested negative control lignin (A) and the Metzyme® laccase depolymerized lignin (B) after 24 hours. The whole plot is shown on the right-hand side, with the lignin-like region magnified on the left-hand side. There are minimal changes in relative intensity in the negative control, within the lignin-like region, whereas there are numerous changes of >100% RI which occur after 24 hours of laccase treatment. Notably, there is a pattern of lower O/C ratio ions decreasing in RI and higher O/C ratio compounds increasing in RI after laccase treatment.",
+  "captionBoundary": {
+    "x1": 190.0818328857422,
+    "x2": 421.2326965332031,
+    "y1": 386.2442626953125,
+    "y2": 486.5955810546875
+  },
+  "figType": "Figure",
+  "imageText": [],
+  "name": "5",
+  "page": 7,
+  "regionBoundary": {
+    "x1": 192.0,
+    "x2": 414.24,
+    "y1": 126.72,
+    "y2": 380.15999999999997
+  },
+  "renderDpi": 150,
+  "renderURL": "output/chem_figures_batch_0110.26434_chemrxiv-2023-gvj9p-Figure5-1.png"
+}, {
+  "caption": "Table 1, Summary of characteristics identified by FT-ICR MS analysis of degraded (laccase-treated) and non-degraded (negative control) lignin. Standard deviation is shown in brackets and all 13C-containing ions are excluded.",
+  "captionBoundary": {
+    "x1": 110.04031372070312,
+    "x2": 504.2214660644531,
+    "y1": 323.72515869140625,
+    "y2": 343.67535400390625
+  },
+  "figType": "Table",
+  "imageText": ["1.13", "(0.42)", "29.5", "(15.5)", "10.2", "(5.3)", "538.6", "(191.7)", "0.42", "(0.24)", "27.5", "(11.7)", "24", "3081", "13.7", "(9.7)", "1.13", "(0.38)", "33.0", "(16.5)", "10.5", "(5.4)", "579.6", "(215.3)", "0.39", "(0.23)", "30.2", "(13.3)", "2", "3716", "14.7", "(9.5)", "1.16", "(0.38)", "35.3", "(17.2)", "10.5", "(5.4)", "597.2", "(226.0)", "0.38", "(0.22)", "31.6", "(14.1)", "0", "4057", "14.9", "(10.1)", "Laccase-", "treated", "1.14", "(0.38)", "34.5", "(16.7)", "10.6", "(5.4)", "599.2", "(225.5)", "0.38", "(0.22)", "31.7", "(14.1)", "24", "3933", "15.4", "(10.2)", "1.13", "(0.37)", "34.0", "(15.7)", "10.5", "(5.3)", "593.6", "(220.0)", "0.38", "(0.22)", "31.3", "(13.8)", "2", "3916", "15.3", "(10.0)", "1.15", "(0.37)", "35.7", "(16.9)", "10.5", "(5.4)", "606.4", "(229.0)", "0.37", "(0.22)", "32.3", "(14.3)", "0", "4005", "15.4", "(10.2)", "Negative", "H/C", "ratio", "O/C", "ratio", "DBE", "C", "H", "O", "Mw", "(Da)", "Average", "no.", "of", "assigned", "ions", "Treatment", "Timepoint", "(hours)"],
+  "name": "1",
+  "page": 3,
+  "regionBoundary": {
+    "x1": 101.75999999999999,
+    "x2": 510.24,
+    "y1": 343.2,
+    "y2": 484.32
+  },
+  "renderDpi": 150,
+  "renderURL": "output/chem_figures_batch_0110.26434_chemrxiv-2023-gvj9p-Table1-1.png"
+}, {
+  "caption": "Figure 1, Average number of ions assigned in the negative control and laccase-treated sample. There is a significant decrease in the number of compounds detected in the laccase-treated sample over time, ANOVA p <0.001 *** and p <0.01 **. Whereas there is no significant variation observed in the negative control sample.",
+  "captionBoundary": {
+    "x1": 190.92205810546875,
+    "x2": 420.4920349121094,
+    "y1": 656.2412109375,
+    "y2": 708.353515625
+  },
+  "figType": "Figure",
+  "imageText": [],
+  "name": "1",
+  "page": 3,
+  "regionBoundary": {
+    "x1": 189.6,
+    "x2": 421.44,
+    "y1": 506.88,
+    "y2": 656.64
+  },
+  "renderDpi": 150,
+  "renderURL": "output/chem_figures_batch_0110.26434_chemrxiv-2023-gvj9p-Figure1-1.png"
+}, {
+  "caption": "Figure 6, Change in intensity of compounds after A) 2 hours and B) 24 hours after treatment with Metgen laccase (molecular formulae and not ionic formulae is shown). The top 40 compounds that increased or decreased the most in intensity after laccase treatment are highlighted. A) Substantial shifts can be seen after 2 hours of laccase treatment with the highest increase in intensity after 2 hours being C27H40O4 with an increase of 403% ± 49 and largest decrease being C26H28O11 with a change in intensity of 55.5% ± 0.2, with minimal changes observed in the negative control. B) After 24 hours there are even more large shifts in intensity, with the highest increases now being 575% ±14 and 528% ±11 for C25H30O12 and C14H17O8, respectively. The largest decrease in intensity is a 94.8% ± 0.1 drop in signal of C22H26O8, the compound with the highest RI at 0 hours. Error bars indicate the standard deviation of percentage change in RI of ions between each timepoint, with some compounds that decrease substantially lacking error bars due to the loss of signal in at least one of the three biological replicates.",
+  "captionBoundary": {
+    "x1": 104.5229721069336,
+    "x2": 487.9095153808594,
+    "y1": 536.484130859375,
+    "y2": 652.91455078125
+  },
+  "figType": "Figure",
+  "imageText": [],
+  "name": "6",
+  "page": 8,
+  "regionBoundary": {
+    "x1": 92.64,
+    "x2": 494.4,
+    "y1": 149.76,
+    "y2": 519.36
+  },
+  "renderDpi": 150,
+  "renderURL": "output/chem_figures_batch_0110.26434_chemrxiv-2023-gvj9p-Figure6-1.png"
+}, {
+  "caption": "Figure 2, The mass spectrum of a laccase treated METNIN™ lignin sample at 0 hours (A), 2 hours (B) and 24 hours (C). There are already noticeable compositional changes, with the most abundant ion at 417 m/z steadily declining across the time course and the ion at 433 m/z increasing after 2 hours before declining again after 24 hours.",
+  "captionBoundary": {
+    "x1": 190.92205810546875,
+    "x2": 420.5318908691406,
+    "y1": 572.2421875,
+    "y2": 624.3544311523438
+  },
+  "figType": "Figure",
+  "imageText": [],
+  "name": "2",
+  "page": 4,
+  "regionBoundary": {
+    "x1": 192.95999999999998,
+    "x2": 418.08,
+    "y1": 624.0,
+    "y2": 642.24
+  },
+  "renderDpi": 150,
+  "renderURL": "output/chem_figures_batch_0110.26434_chemrxiv-2023-gvj9p-Figure2-1.png"
+}]

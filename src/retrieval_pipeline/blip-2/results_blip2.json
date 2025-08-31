@@ -1,0 +1,26 @@
+[
+  {
+    "query": "What is shown in Figure 1?",
+    "ground_truth": "figure_1",
+    "rank": 8,
+    "top_k": [
+      "table_2",
+      "figure_6",
+      "figure_8",
+      "table_1",
+      "figure_5"
+    ]
+  },
+  {
+    "query": "What does Figure 4 represent?",
+    "ground_truth": "figure_4",
+    "rank": 6,
+    "top_k": [
+      "table_2",
+      "figure_8",
+      "figure_6",
+      "table_1",
+      "figure_5"
+    ]
+  }
+]

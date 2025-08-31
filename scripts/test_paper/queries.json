@@ -1,0 +1,10 @@
+[
+  {
+    "query": "What is shown in Figure 1?",
+    "ground_truth": "figure_1"
+  },
+  {
+    "query": "What does Figure 4 represent?",
+    "ground_truth": "figure_4"
+  }
+]
